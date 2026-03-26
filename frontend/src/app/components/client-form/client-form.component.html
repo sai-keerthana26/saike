@@ -1,0 +1,65 @@
+<section class="card">
+  <h2>{{ isEditMode ? 'Update Client' : 'Add Client' }}</h2>
+
+  <form [formGroup]="clientForm" (ngSubmit)="submit()" class="form-grid">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" formControlName="name" />
+      <p class="error" *ngIf="clientForm.controls.name.touched && clientForm.controls.name.invalid">
+        Name is required.
+      </p>
+    </div>
+
+    <div>
+      <label for="age">Age</label>
+      <input id="age" type="number" formControlName="age" />
+      <p class="error" *ngIf="clientForm.controls.age.touched && clientForm.controls.age.invalid">
+        Age must be greater than 18.
+      </p>
+    </div>
+
+    <div>
+      <label for="income">Income</label>
+      <input id="income" type="number" formControlName="income" />
+      <p class="error" *ngIf="clientForm.controls.income.touched && clientForm.controls.income.invalid">
+        Income must be greater than 0.
+      </p>
+    </div>
+
+    <div>
+      <label for="investmentAmount">Investment Amount</label>
+      <input id="investmentAmount" type="number" formControlName="investmentAmount" />
+      <p
+        class="error"
+        *ngIf="clientForm.controls.investmentAmount.touched && clientForm.controls.investmentAmount.invalid"
+      >
+        Investment amount must be greater than 0.
+      </p>
+    </div>
+
+    <div>
+      <label for="riskPreference">Risk Preference</label>
+      <select id="riskPreference" formControlName="riskPreference">
+        <option value="" disabled>Select preference</option>
+        <option value="LOW">LOW</option>
+        <option value="MEDIUM">MEDIUM</option>
+        <option value="HIGH">HIGH</option>
+      </select>
+      <p
+        class="error"
+        *ngIf="clientForm.controls.riskPreference.touched && clientForm.controls.riskPreference.invalid"
+      >
+        Risk preference is required.
+      </p>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" [disabled]="submitting">
+        {{ submitting ? 'Saving...' : (isEditMode ? 'Update Client' : 'Create Client') }}
+      </button>
+      <a routerLink="/clients" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+</section>

@@ -1,0 +1,14 @@
+<header class="topbar">
+  <div class="container topbar-content">
+    <h1>AI-Assisted Client Management</h1>
+    <div class="topbar-actions" *ngIf="isAuthenticated">
+      <span class="advisor-name">Advisor: {{ advisorName }}</span>
+      <a routerLink="/clients/new" class="btn btn-primary">Add Client</a>
+      <button class="btn btn-secondary" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

@@ -1,0 +1,27 @@
+<section class="card auth-card">
+  <h2>Advisor Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="submit()" class="grid">
+    <div>
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      <p class="error" *ngIf="loginForm.controls.email.touched && loginForm.controls.email.invalid">
+        Enter a valid email.
+      </p>
+    </div>
+
+    <div>
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password" />
+      <p class="error" *ngIf="loginForm.controls.password.touched && loginForm.controls.password.invalid">
+        Password is required.
+      </p>
+    </div>
+
+    <button class="btn btn-primary" type="submit" [disabled]="submitting">
+      {{ submitting ? 'Logging in...' : 'Login' }}
+    </button>
+  </form>
+
+  <p class="auth-link">No account? <a routerLink="/signup">Signup as advisor</a></p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+</section>

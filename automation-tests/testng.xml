@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="AI Client Management Suite">
+    <test name="Client CRUD and AI Risk Tests">
+        <classes>
+            <class name="com.aicms.tests.ClientManagementTests"/>
+        </classes>
+    </test>
+</suite>

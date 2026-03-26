@@ -1,0 +1,27 @@
+.topbar {
+  background: #111827;
+  color: #fff;
+  padding: 14px 0;
+  margin-bottom: 16px;
+}
+
+.topbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.advisor-name {
+  font-size: 14px;
+}

@@ -1,0 +1,49 @@
+.filters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto auto;
+  gap: 10px;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.risk {
+  color: #fff;
+  border-radius: 12px;
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.risk.low {
+  background: #16a34a;
+}
+
+.risk.medium {
+  background: #ca8a04;
+}
+
+.risk.high {
+  background: #dc2626;
+}

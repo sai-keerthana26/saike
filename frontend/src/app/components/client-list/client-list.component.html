@@ -1,0 +1,58 @@
+<section class="card">
+  <h2>Client Search & Filter</h2>
+  <div class="filters">
+    <input
+      type="text"
+      placeholder="Search by name"
+      [(ngModel)]="searchName"
+    />
+
+    <select [(ngModel)]="riskLevel">
+      <option value="">All Risk Levels</option>
+      <option value="LOW">LOW</option>
+      <option value="MEDIUM">MEDIUM</option>
+      <option value="HIGH">HIGH</option>
+    </select>
+
+    <button class="btn btn-primary" (click)="loadClients()">Search</button>
+    <button class="btn btn-secondary" (click)="clearFilters()">Clear</button>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Clients</h2>
+  <p *ngIf="loading">Loading...</p>
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table *ngIf="!loading && clients.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Income</th>
+        <th>Investment</th>
+        <th>Preference</th>
+        <th>AI Risk</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let client of clients">
+        <td>{{ client.name }}</td>
+        <td>{{ client.age }}</td>
+        <td>{{ client.income }}</td>
+        <td>{{ client.investmentAmount }}</td>
+        <td>{{ client.riskPreference }}</td>
+        <td>
+          <span class="risk" [ngClass]="client.riskLevel?.toLowerCase()">{{ client.riskLevel }}</span>
+        </td>
+        <td class="actions">
+          <a class="btn btn-secondary" [routerLink]="['/clients/edit', client.id]">Edit</a>
+          <button class="btn btn-danger" (click)="deleteClient(client.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && clients.length === 0">No clients found.</p>
+</section>
